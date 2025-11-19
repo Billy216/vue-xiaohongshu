@@ -1,39 +1,36 @@
 <template>
-<!-- HTML 部分。用来展示布局 -->
-    <!-- 分类标签容器 -->
-    <div class="category-tabs">
-        <!-- 标签列表容器 -->
-        <div class="tabs-container">
-            <!-- 循环渲染每个分类标签 -->
-            <!-- v-for指令：循环渲染数组中的每个元素 -->
-            <!--  -->
-            <div 
-              v-for="category in categories" 
-              :key="category"
-              class="tab-item"
-              :class="{ active: category === activeCategory }"
-              @click="handleTabClick(category)"
-            >
-                {{ category }}
-            </div>
-        </div>
+  <!-- 分类标签容器 -->
+  <div class="category-tabs">
+    <!-- 标签列表容器 -->
+    <div class="tabs-container">
+      <!-- 循环渲染每个分类标签 -->
+      <!-- v-for指令：循环渲染数组中的每个元素 -->
+      <div 
+        v-for="category in categories" 
+        :key="category"
+        class="tab-item"
+        :class="{ active: category === activeCategory }"
+        @click="handleTabClick(category)"
+      >
+        {{ category }}
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
-// JavaScript - 逻辑。
 // 定义组件的props（属性）- 父组件传递的数据
 const props = defineProps({
-    // 分类数组 - 包含所有可用的分类
-    categories: {
-        type: Array,    // 类型为数组
-        required: true  // 必传属性，父组件必须传递
-    },
-    // 当前激活的分类 - 用于高亮显示
-    activeCategory: {
-        type: String,   // 类型为字符串
-        required: true  // 必传属性，父组件必须传递
-    }
+  // 分类数组 - 包含所有可用的分类
+  categories: {
+    type: Array,           // 类型为数组
+    required: true        // 必传属性，父组件必须传递
+  },
+  // 当前激活的分类 - 用于高亮显示
+  activeCategory: {
+    type: String,         // 类型为字符串
+    required: true        // 必传属性，父组件必须传递
+  }
 })
 
 // 定义组件的事件 - 子组件向父组件发送的事件
@@ -41,14 +38,13 @@ const emit = defineEmits(['switch-category'])
 
 // 处理标签点击事件
 const handleTabClick = (category) => {
-    // 向父组件发送切换分类事件
-    // emit('事件名', 传递的数据)
-    emit('switch-category', category)
+  // 向父组件发送切换分类事件
+  // emit('事件名', 传递的数据)
+  emit('switch-category', category)
 }
 </script>
 
 <style scoped>
-
 /* 分类标签容器样式 */
 .category-tabs {
   margin-bottom: 20px;    /* 底部外边距20像素 */
@@ -100,5 +96,4 @@ const handleTabClick = (category) => {
 .tab-item.active:hover {
   color: #ff2442;         /* 激活状态悬停时保持红色 */
 }
-
 </style>
